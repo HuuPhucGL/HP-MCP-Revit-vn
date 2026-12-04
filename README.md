@@ -53,6 +53,35 @@ Mỗi phiên bản Revit cần một file `HPRevitMcp.dll` riêng (đã biên d�
 "Biên dịch được" nghĩa là mã khớp với Revit API của năm đó, chưa nghĩa là đã chạy thử trong Revit. Ai chạy được trên bản "cần kiểm tra",
 xin báo qua mục Issues để cập nhật bảng. Revit LT không có add-in nên không dùng được.
 
+## Cài nhanh: dán một lời nhắn vào Claude Code
+
+Mở Claude Code trên máy cần cài, dán nguyên đoạn dưới vào ô chat:
+
+```text
+Hãy cài kết nối Claude với Revit cho máy này theo repo https://github.com/HuuPhucGL/HP-MCP-Revit-vn :
+1. Tải repo về C:\HP-MCP-Revit-vn (git clone; chưa có git thì tải ZIP từ GitHub và giải nén).
+2. Đọc README.md và các file trong agents/. Làm theo agent revit-cai-dat-kiem-may: kiểm tra Windows, các bản Revit đã cài, Python 3.10+, báo tôi phần còn thiếu. Phần mềm thiếu thì chỉ đường link chính thức để tôi tự cài, không tự tải phần mềm lạ.
+3. Đọc installer/install.ps1 trước khi chạy, rồi chạy: powershell -NoProfile -ExecutionPolicy Bypass -File C:\HP-MCP-Revit-vn\installer\install.ps1
+4. Chép các file agents/*.md vào %USERPROFILE%\.claude\agents\ (không ghi đè file cùng tên đã có; trùng thì hỏi tôi).
+5. Nhắc tôi mở Revit, chọn Always Load, rồi khởi động lại Claude Code. Sau đó làm theo agent revit-ket-noi để thử kết nối và báo kết quả bằng tiếng Việt.
+```
+
+Claude sẽ tự kiểm tra máy, chạy bộ cài, cài agent và thử kết nối. Bước mở Revit / bấm **Always Load** / khởi động lại Claude là việc anh/chị tự làm.
+
+## Agent chia việc (thư mục `agents/`)
+
+| Agent | Nhiệm vụ |
+|---|---|
+| `revit-cai-dat-kiem-may` | Kiểm tra máy: Revit, Python, add-in, đăng ký MCP, cổng (chỉ đọc) |
+| `revit-ket-noi` | Thử kết nối `hp-revit` (và `revit` nếu có), hướng dẫn bật add-in |
+| `revit-khao-sat-du-an` | Đọc Level, phần tử, loại tường, view, sheet → báo cáo + chỗ lệch quy ước |
+| `revit-chay-code-an-toan` | Khuôn chạy C# an toàn: bản sao, transaction riêng, log commit, không xóa khi chưa hỏi |
+| `revit-sua-loi-ket-noi` | Chẩn đoán lỗi cổng, add-in không nạp, MCP không hiện, hết giờ chờ |
+
+Claude chính làm chỉ huy, giao việc cho từng agent; mỗi agent trả báo cáo `KẾT QUẢ / FILE RA / ĐÃ KIỂM / LỖI CÒN / CÂU HỎI`.
+Dùng chung với bộ skill [HP-skill-revit-VN](https://github.com/HuuPhucGL/HP-skill-revit-VN) (14 agent dựng hình, concept, xuất hồ sơ).
+Cài kiểu plugin: `/plugin marketplace add HuuPhucGL/HP-MCP-Revit-vn` rồi `/plugin install hp-mcp-revit-vn@hp-mcp-revit-vn`.
+
 ## Yêu cầu
 
 - Windows 10/11.

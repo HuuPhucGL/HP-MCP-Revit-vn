@@ -1,0 +1,14 @@
+{
+  "name": "hp-mcp-revit-vn",
+  "owner": {
+    "name": "HuuPhucGL"
+  },
+  "plugins": [
+    {
+      "name": "hp-mcp-revit-vn",
+      "source": "./",
+      "description": "5 agent cài đặt và kết nối Revit MCP",
+      "version": "1.1.0"
+    }
+  ]
+}

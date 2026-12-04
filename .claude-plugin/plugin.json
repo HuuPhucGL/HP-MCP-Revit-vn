@@ -1,0 +1,10 @@
+{
+  "name": "hp-mcp-revit-vn",
+  "version": "1.1.0",
+  "description": "Agent cài đặt, kiểm tra kết nối, khảo sát dự án và chạy C# an toàn cho HP MCP Revit.",
+  "author": {
+    "name": "HuuPhucGL"
+  },
+  "homepage": "https://github.com/HuuPhucGL/HP-MCP-Revit-vn",
+  "license": "MIT"
+}
